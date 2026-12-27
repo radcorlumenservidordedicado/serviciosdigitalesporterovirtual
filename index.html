@@ -3,26 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Radiante Corazon Luminico</title>
+  <title>Portero Virtual · VA1437 · Radiante Corazón Lumínico</title>
   <style>
-    /* Fondo y tipografía */
+    :root {
+      --azul: #00aaff;
+      --azul-brillo: rgba(0, 170, 255, 0.7);
+      --verde: #00cc66;
+      --fondo-panel: linear-gradient(145deg, #1a1d21, #23272e);
+      --borde-panel: #3a4757;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       background: linear-gradient(#121416, #1b1f24);
       font-family: 'Helvetica Neue', Arial, sans-serif;
       margin: 0;
-      padding: 16px;
+      padding: 16px 12px 40px;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
       color: #e6f2ff;
     }
 
-    /* Panel principal */
     .panel {
-      background: linear-gradient(145deg, #1a1d21, #23272e);
-      border: 8px solid #3a4757;
+      background: var(--fondo-panel);
+      border: 8px solid var(--borde-panel);
       border-radius: 24px;
-      padding: 14px;
+      padding: 14px 12px 18px;
       width: 94%;
       max-width: 380px;
       display: flex;
@@ -31,7 +39,6 @@
       box-shadow: 0 10px 30px rgba(0, 26, 64, 0.35);
     }
 
-    /* Cámara y pantalla */
     .camara {
       width: 46px;
       height: 46px;
@@ -41,6 +48,7 @@
       margin: 8px auto -8px;
       position: relative;
     }
+
     .camara::after {
       content: '';
       width: 14px;
@@ -48,8 +56,9 @@
       background: radial-gradient(circle, #00ccff, #0088ff);
       border-radius: 50%;
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
     }
 
     .pantalla {
@@ -57,17 +66,19 @@
       border: 3px solid #2a3340;
       border-radius: 12px;
       padding: 9px 8px 10px;
-      margin: 8px 0 12px;
-      width: 70%;
+      margin: 8px 0 10px;
+      width: 78%;
       box-shadow: inset 0 0 18px rgba(0,170,255,0.28);
       text-align: center;
     }
+
     .pantalla h1 {
       font-size: 20px;
       margin: 0 0 4px 0;
       color: #00ccff;
       text-shadow: 0 0 10px #00aaff;
     }
+
     .pantalla h2 {
       font-size: 12px;
       margin: 0;
@@ -75,14 +86,15 @@
       color: #89b9ff;
     }
 
-    /* Botonera */
+    /* Botonera de departamentos */
     .botones {
-      width: 90%;
+      width: 92%;
       display: flex;
       flex-direction: column;
       gap: 9px;
       padding: 6px 0 12px;
     }
+
     .btn {
       padding: 11px;
       background: linear-gradient(#222831, #1d232c);
@@ -95,99 +107,30 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
+      text-decoration: none;
+      display: block;
     }
+
     .btn:hover { transform: translateY(-1px); }
+
     .btn.activo {
       background: linear-gradient(#2a3240, #212734);
-      border-color: #00aaff;
+      border-color: var(--azul);
       color: #ffffff;
       box-shadow: 0 0 22px rgba(0,170,255,0.55);
     }
+
     .btn.inactivo {
       background: linear-gradient(#2a2a2a, #222);
       border-color: #555;
       color: #9aa9bb;
       opacity: 0.75;
-      cursor: not-allowed;
-    }
-    .btn.tocado {
-      background: linear-gradient(#2d4e3a, #203829);
-      border-color: #00cc66;
-      box-shadow: 0 0 20px rgba(0,204,102,0.7);
-    }
-
-    /* Popups y modales */
-    .popup, .modal, .modal-guia {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.92);
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 12px;
-    }
-    .popup.abierto, .modal.abierto, .modal-guia.abierto { display: flex; }
-
-    .popup-contenido, .modal-contenido, .modal-guia-contenido {
-      background: #1b2026;
-      border: 3px solid #00aaff;
-      border-radius: 18px;
-      padding: 22px 20px;
-      width: 86%;
-      max-width: 340px;
-      text-align: center;
-      color: #e6f2ff;
-      box-shadow: 0 0 35px rgba(0,170,255,0.7);
-    }
-    .modal-contenido h3, .modal-guia-contenido h3 {
-      color: #00aaff;
-      font-size: 22px;
-      margin: 0 0 18px 0;
-    }
-    .modal-btn {
-      display: block;
-      width: 92%;
-      margin: 10px auto;
-      background: #2a3240;
-      border: 2px solid #4b5a6b;
-      border-radius: 12px;
-      font-size: 20px;
-      color: #e6f2ff;
-      text-decoration: none;
-      padding: 10px 0;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .modal-btn:hover {
-      background: #00aaff;
-      transform: scale(1.03);
-    }
-
-    .popup-btn, .btn-ingresar {
-      margin-top: 18px;
-      padding: 12px 28px;
-      background: #00aaff;
-      border-radius: 12px;
-      color: #00131f;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(0,170,255,0.5);
-    }
-    .btn-ingresar:hover { background: #0088ff; }
-
-    .cerrar {
-      margin-top: 16px;
-      font-size: 14px;
-      color: #cfd9e6;
-      cursor: pointer;
-      opacity: 0.9;
     }
 
     /* Avisos en pantalla */
     .avisos {
-      width: 82%;
-      margin-top: 6px;
+      width: 86%;
+      margin: 4px 0 8px;
       font-size: 13px;
       color: #a7c6ff;
       min-height: 18px;
@@ -195,93 +138,257 @@
     }
     .aviso-ok { color: #7cffc2; }
     .aviso-warn { color: #ffc27c; }
-  </style>
-<script>
-function sonarTimbre() {
-    const audio = document.getElementById("snd");
-    audio.currentTime = 0;
-    audio.play();
-}
 
-// Cambiar texto al pasar el mouse
-function cambiarTexto(elemento, nuevoTexto) {
-    elemento.dataset.original = elemento.innerText;
-    elemento.innerText = nuevoTexto;
-}
-
-// Restaurar texto al salir del mouse
-function restaurarTexto(elemento) {
-    if (elemento.dataset.original) {
-        elemento.innerText = elemento.dataset.original;
+    /* Popups y modales */
+    .popup, .modal, .modal-guia {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+      overflow-y: auto;
     }
-}
 
-// Restaurar texto automáticamente después de hacer clic
-function restaurarDespuesDeClick(elemento) {
-    sonarTimbre();
-    // cambia temporalmente el texto
-    elemento.innerText = "Aviso enviado...";
-    // vuelve al nombre original después de 1 segundo
-    setTimeout(() => {
-        if (elemento.dataset.original) {
-            elemento.innerText = elemento.dataset.original;
-        }
-    }, 1000);
-}
+    .popup.abierto, .modal.abierto, .modal-guia.abierto { display: flex; }
 
-    // Avisos en la pantalla
+    .popup-contenido, .modal-contenido, .modal-guia-contenido {
+      background: #1b2026;
+      border: 3px solid var(--azul);
+      border-radius: 18px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 340px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      text-align: center;
+      color: #e6f2ff;
+      box-shadow: 0 0 35px var(--azul-brillo);
+    }
+
+    .modal-contenido h3, .modal-guia-contenido h3 {
+      color: var(--azul);
+      font-size: 21px;
+      margin: 0 0 16px 0;
+    }
+
+    .modal-btn {
+      display: block;
+      width: 94%;
+      margin: 10px auto;
+      background: #2a3240;
+      border: 2px solid #4b5a6b;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #e6f2ff;
+      text-decoration: none;
+      padding: 12px 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .modal-btn:hover, .modal-btn:active {
+      background: var(--azul);
+      border-color: var(--azul);
+      color: #00131f;
+      transform: scale(1.02);
+    }
+
+    .modal-btn small {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      opacity: 0.85;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .modal-btn.wa { border-color: #25D366; }
+    .modal-btn.wa:hover { background: #25D366; color: #04210f; }
+
+    .modal-btn.video { border-color: #00ccff; }
+    .modal-btn.video:hover { background: #00ccff; color: #001824; }
+
+    .popup-btn, .btn-ingresar {
+      margin-top: 18px;
+      padding: 12px 24px;
+      background: var(--azul);
+      border: none;
+      border-radius: 12px;
+      color: #00131f;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0,170,255,0.5);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cerrar {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #cfd9e6;
+      cursor: pointer;
+      opacity: 0.9;
+      padding: 6px;
+    }
+
+    .modal-guia-contenido p {
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin: 7px 0;
+    }
+
+    /* Bloque consorcio y pie */
+    .bloque-consorcio {
+      text-align: center;
+      margin: 18px 0 8px;
+      width: 100%;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 94%;
+      margin-top: 12px;
+    }
+
+    .btn-accion {
+      flex: 1 1 140px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--azul);
+      color: #00131f;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      border: 2px solid #4b5a6b;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #9fb3cc;
+      margin-top: 14px;
+      line-height: 1.4;
+      padding: 0 6px;
+    }
+
+    .terminos {
+      font-size: 11.5px;
+      color: #b5c8e0;
+      margin: 12px 8px 0;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+
+  <script>
+    /* =========================================================
+       ✏️ CONFIGURACIÓN EDITABLE DE 4B (SUBUF)
+       Cambiá estos links por los que quieras usar:
+       ========================================================= */
+    const WHATSAPP_CANAL_URL   = "https://wa.me/message/JZ7ES3WUJ5MHI1";
+    const WHATSAPP_USUARIO     = "@radiantecorazonluminico";
+    const EMAIL_4B             = "departamento4subufb@gmail.com";
+
+    // Video llamada Jitsi / Meet (editable: puede ser meet.google.com, jit.si, etc.)
+    const VIDEO_JITSI_MEET_URL = "https://meet.jit.si/4B_va1437";
+
+    // Video llamada por WhatsApp (link actual; se puede reemplazar por otro)
+    const VIDEO_WHATSAPP_URL   = "https://call.whatsapp.com/video/rM7JNPquSU4L1SwgeTM2pu";
+
+    /* ========================================================= */
+
+    function reproducirAudio(id) {
+      const audio = document.getElementById(id);
+      if (!audio) return;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+
     function setAviso(texto, tipo = '') {
       const avisos = document.getElementById('avisos');
       avisos.className = 'avisos ' + (tipo ? tipo : '');
-      avisos.textContent = texto;
+      avisos.textContent = texto || '';
     }
 
-    // Abrir/cerrar contenedores
     function cerrarTodo() {
       document.querySelectorAll(".popup, .modal, .modal-guia")
         .forEach(el => el.classList.remove("abierto"));
       setAviso('');
     }
 
-    // Estados inactivos
+    // Departamentos 1, 2, 3, 5, 6 inactivos
     function mostrarInactivo() {
+      cerrarTodo();
       document.getElementById("popup-inactivo").classList.add("abierto");
-      document.getElementById("anunciando");
+      reproducirAudio("anunciando");
       setAviso('Anunciando: timbre inactivo. Use timbre convencional.', 'aviso-warn');
     }
+
+    // Departamento 4 (hermano) inactivo
     function mostrarDept4Inactivo() {
-      document.getElementById("popup-ina").classList.add("abierto");
-      document.getElementById("anunciando").play();
+      cerrarTodo();
+      document.getElementById("popup-dept4").classList.add("abierto");
+      reproducirAudio("anunciando");
       setAviso('Anunciando: Dpto 4 inactivo. Use timbre convencional.', 'aviso-warn');
     }
 
-    // Bifurcación Dpto 4 → 4 y 4B
+    // Abrir selector Depto 4 (4 / 4B)
     function abrirModalDept4() {
+      cerrarTodo();
       document.getElementById("modalDept4").classList.add("abierto");
       setAviso('Seleccionar subunidad funcional del Dpto 4.');
-            // Timbre propio de 4B
-      document.getElementById("timbre4").play();
-      setAviso('Anunciando: timbre 4 enviado.', 'aviso-ok');
-   
     }
 
-    // Guía 4B
+    // Abrir guía/contacto de 4B (subuf)
     function abrirGuia4B() {
+      cerrarTodo();
+      reproducirAudio("timbre4");
+      setAviso('Anunciando: timbre 4B enviado.', 'aviso-ok');
       document.getElementById("modal-guia4B").classList.add("abierto");
-      // Timbre propio de 4B
-      document.getElementById("timbre4").play();
-      setAviso('Anunciando: timbre 4 enviado.', 'aviso-ok');
     }
 
-    // Ingresar videollamada
-    function ingresarVideoChat() {
-      // Aviso de conexión aceptada
-      document.getElementById("anunciado").play();
+    // Redirecciones de 4B
+    function abrirVideollamadaJitsiMeet() {
+      reproducirAudio("anunciado");
       setAviso('Anunciado: conexión a Videollamada 4B aceptada.', 'aviso-ok');
-      // Redirección a videollamada whatsapp grupo dpto 4B
-      window.location.href = "https://call.whatsapp.com/video/zmQhjxX0m3oPuiLlJneFQZ";
-      cerrarTodo();
+      window.location.href = VIDEO_JITSI_MEET_URL;
     }
+
+    function abrirVideollamadaWhatsApp() {
+      reproducirAudio("anunciado");
+      setAviso('Anunciado: conexión a Videollamada WhatsApp 4B aceptada.', 'aviso-ok');
+      window.location.href = VIDEO_WHATSAPP_URL;
+    }
+
+    // Popup email consorcio
+    function mostrarPopupConsorcio() {
+      document.getElementById("popupEmail").style.display = "block";
+      setTimeout(function() {
+        window.location.href = "mailto:consultasva1437.consorcioph@gmail.com";
+      }, 4500);
+    }
+
+    // Asignar links editables al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("linkWa4B").href = WHATSAPP_CANAL_URL;
+      document.getElementById("linkEmail4B").href =
+        "mailto:" + EMAIL_4B +
+        "?subject=" + encodeURIComponent("Timbre Virtual 4B - VA1437") +
+        "&body=" + encodeURIComponent("Hola, estoy en la puerta del 4B (subuf). Mi nombre es ... Motivo: ...");
+
+      document.getElementById("btnVideoJitsi").onclick = abrirVideollamadaJitsiMeet;
+      document.getElementById("btnVideoWa").onclick = abrirVideollamadaWhatsApp;
+    });
   </script>
 </head>
 <body>
@@ -298,7 +405,6 @@ function restaurarDespuesDeClick(elemento) {
       <h1>Portero Virtual</h1>
       <h2>Distribuido por Radiante Providencia</h2>
     </div>
-    
 
     <!-- Avisos de estado -->
     <div id="avisos" class="avisos"></div>
@@ -312,65 +418,39 @@ function restaurarDespuesDeClick(elemento) {
       <a class="btn inactivo" onclick="mostrarInactivo()">Departamento 5</a>
       <a class="btn inactivo" onclick="mostrarInactivo()">Departamento 6</a>
     </div>
-    <div style="text-align:center; margin:20px;">
- <!-- <button onclick="window.location.
-          style="padding:12px 24px; margin:10px; background-color:#4CAF50; color:white; border:none; border-radius:6px; cursor:pointer;">
-    Consejo Consultivo Consorcio
-   </button>
-  <a href="mailto:consultasva1437.consorcioph@gmail.com">
-  <img src="email-icon.png" alt="Enviar Email al Consorcio" 
-       style="width:200px; border-radius:10px; margin:10px;">
-</a>-->
-      <!-- Imagen que dispara el pop-up -->
-<!-- Imagen que dispara el pop-up -->
-<img src="va1437consultasconsorcio.png" alt="Email Consorcio" 
-     style="width:248px; border-radius:10px; margin:10px; cursor:pointer;" 
-     onclick="mostrarPopup()">
-      
 
-<!-- Pop-up oculto -->
-<div id="popupEmail" 
-     style="display:none; position:fixed; top:40%; left:50%; transform:translate(-50%, -50%);
-            background-color:white; border:2px solid #2196F3; border-radius:12px; 
-            padding:20px; width:320px; text-align:center; z-index:1000;">
-  
-  <p style="color:#2196F3; font-size:15px; font-weight:bold; margin-bottom:10px;">
-    ✅ Uso de este email:
-  </p>
-  
-  <p style="color:#2196F3; font-size:14px; margin:5px 0;">
-    - Comunicaciones externas (consorcio lindero, proveedores, técnicos).
-  </p>
-  <p style="color:#2196F3; font-size:14px; margin:5px 0;">
-    - Recepción de reclamos o consultas formales.
-  </p>
-  <p style="color:#2196F3; font-size:14px; margin:5px 0;">
-    - Circulares digitales a Consorcios Vecinos (de nuestra Redacción).
-  </p>
-  
-  <p style="font-size:12px; color:#2196F3; margin-top:15px;">
-    REDIRIGIENDOLO A NUESTRO EMAIL ...AGUARDAR
-  </p>
-</div>
+    <!-- Bloque Consorcio -->
+    <div class="bloque-consorcio">
+      <img src="va1437consultasconsorcio.png" alt="Email Consorcio"
+           style="width:248px; max-width:90%; border-radius:10px; margin:8px auto; cursor:pointer; display:block;"
+           onclick="mostrarPopupConsorcio()">
+    </div>
 
-<script>
-function mostrarPopup() {
-  document.getElementById("popupEmail").style.display = "block";
-  setTimeout(function() {
-    window.location.href = "mailto:consultasva1437.consorcioph@gmail.com";
-  }, 4500);
-}
-</script>
-</div>
-     <div class="acciones">
-            <a class="btn-accion" href="mailto:consultasradianteprovidencia@gmail.com?subject=Consultar%20por%20Portero%20Virtual&body=Hola%2C%20estoy%20interesado/a%20en%20el%20portero%20virtual.%20Mi%20nombre%20es%20..." target="_blank">Atencion al Cliente</a>    
-    <!-- See LICENSE for attribution rules. Cualquiera copia debe creditarse como "Basado en trabajo de Gabriela para Radiante Corazon Luminico" previo aviso por email al autor original anterior Radiante Corazon Luminico-->
-   <footer style="text-align:center; font-size:12px;">
- Licencia MIT Copyright (c) 2026 Radiante Corazón Luminico, bajo derecho de autor. © - Proyecto VA1437 -
-  <br>
-</footer>     
-<a class="btn-accion" href="mailto:radcorlumenservidordedicado@gmail.com?subject=Consultar%20por%20Licencias%20&body=Hola%2C%20estoy%20interesado/a%20en%20 compartir%20codigo.%20Consulto%20creditos%20del%20trabajo%20y%20condiciones%20en%20el%20uso.%20mi nombre%20es...%20apellido...%20celular..." target="_blank">LICENSE</a>  
-<p>✅ <strong>Términos y condiciones:</strong> No se conserva ni comparte contenido de llamadas. Al salir queda sin registro. Bajo derecho y reserva de datos.</p>
+    <!-- Atención al cliente y licencia -->
+    <div class="acciones">
+      <a class="btn-accion"
+         href="mailto:consultasradianteprovidencia@gmail.com?subject=Consultar%20por%20Portero%20Virtual&body=Hola%2C%20estoy%20interesado/a%20en%20el%20portero%20virtual.%20Mi%20nombre%20es%20..."
+         target="_blank" rel="noopener noreferrer">
+        Atención al Cliente
+      </a>
+
+      <a class="btn-accion"
+         href="mailto:radcorlumenservidordedicado@gmail.com?subject=Consultar%20por%20Licencias&body=Hola%2C%20estoy%20interesado/a%20en%20compartir%20c%C3%B3digo.%20Consulto%20cr%C3%A9ditos%20del%20trabajo%20y%20condiciones%20de%20uso.%20Mi%20nombre%20es..."
+         target="_blank" rel="noopener noreferrer">
+        LICENSE
+      </a>
+    </div>
+
+    <p class="terminos">
+      ✅ <strong>Términos y condiciones:</strong> No se conserva ni comparte contenido de llamadas.
+      Al salir queda sin registro. Bajo derecho y reserva de datos.
+    </p>
+
+    <footer>
+      Licencia MIT Copyright (c) 2026 Radiante Corazón Lumínico, bajo derecho de autor. © - Proyecto VA1437 -
+      <br>
+      Basado en el trabajo de Gabriela para Radiante Corazón Lumínico.
+    </footer>
   </div>
 
   <!-- Popup genérico inactivo -->
@@ -382,8 +462,7 @@ function mostrarPopup() {
     </div>
   </div>
 
-  
-    <!-- Pop-up inactivos -->
+  <!-- Popup Depto 4 (hermano) inactivo -->
   <div id="popup-dept4" class="popup" onclick="cerrarTodo()">
     <div class="popup-contenido" onclick="event.stopPropagation()">
       Departamento 4 Familiar inactivo.<br><br>
@@ -396,28 +475,79 @@ function mostrarPopup() {
   <div id="modalDept4" class="modal" onclick="cerrarTodo()">
     <div class="modal-contenido" onclick="event.stopPropagation()">
       <h3>Seleccionar subunidad</h3>
-      <a class="modal-btn" onclick="cerrarTodo()">4</a>
-      <a class="modal-btn" onclick="abrirGuia4B()">4 B</a>
+      <a class="modal-btn" onclick="mostrarDept4Inactivo()">4</a>
+      <a class="modal-btn" onclick="abrirGuia4B()">4 B (subuf)</a>
       <div class="cerrar" onclick="cerrarTodo()">Cancelar</div>
     </div>
   </div>
 
-  <!-- Guía de ingreso para 4B -->
+  <!-- Modal / Guía de contacto 4B -->
   <div id="modal-guia4B" class="modal-guia" onclick="cerrarTodo()">
     <div class="modal-guia-contenido" onclick="event.stopPropagation()">
-   <p>✅ <strong>Guía de ingreso para 4B</strong> 
-      <p>✅ <strong>Paso 1:</strong> Conexión wifi o datos moviles a Internet.
-      <p>✅ <strong>Paso 2:</strong> APP Whatsapp o navegador Whatsapp Web.
-      <p>✅ <strong>Paso 3:</strong>Click en UNIRME<strong></strong>
-     <p>✅ <strong>Paso 4:</strong>HABILITA tu CÁMARA<strong></strong>
-     <p>✅ <strong>Paso 5:</strong>Sin cámara se desconecta automáticamente la llamada<strong></strong>
-      <p>✅ <strong>Paso 6:</strong> Aguardá a ser recibido. Demora estimada 2 a 10 minutos. Por fallos de red o destinatario ocupado, reintentar en otro momento. departamento4subufb@gmail.com
-      <button class="btn-ingresar" onclick="ingresarVideoChat()">Ingresar Llamada</button>
-       <div class="cerrar" onclick="cerrarTodo()">Cerrar</div>  
-       
+      <h3>Timbre 4B (subuf)</h3>
+
+      <p>✅ <strong>Paso 1:</strong> Conexión wifi o datos móviles a Internet.</p>
+      <p>✅ <strong>Paso 2:</strong> Elegí cómo querés comunicarte con el 4B.</p>
+      <p>✅ <strong>Paso 3:</strong> Si es videollamada, habilitá cámara y micrófono.</p>
+      <p><strong>ATENCIÓN:</strong> Si hay CONEXION DEBIL o INESTABLE, no se concretará la videollamada. se recomienda elegir otra opción.
+      </p>
+<!-- Botón Videollamada Jitsi / Meet -->
+      <button id="btnVideoJitsi" type="button" class="modal-btn video">
+        Videollamada Jitsi Meet
+        <small>Abrir sala de videollamada</small>
+      </button>
+
+      <!-- Botón WhatsApp (canal / usuario) -->
+      <a id="linkWa4B" class="modal-btn wa"
+         href="https://wa.me/message/JZ7ES3WUJ5MHI1"
+         target="_blank" rel="noopener noreferrer">
+        WhatsApp
+        <small>@radiantecorazonluminico</small>
+      </a>
+
+      <!-- Botón Email -->
+      <a id="linkEmail4B" class="modal-btn"
+         href="mailto:departamento4subufb@gmail.com">
+        Email
+        <small>departamento4subufb@gmail.com</small>
+      </a>
+
+      <!-- Botón Videollamada WhatsApp 
+      <button id="btnVideoWa" type="button" class="modal-btn video">
+        Videollamada por WhatsApp
+        <small>Llamada directa 4B</small>
+      </button>-->
+
+      <div class="cerrar" onclick="cerrarTodo()">Cerrar</div>
     </div>
+  </div>
+
+  <!-- Popup email consorcio (fuera del panel para que cubra bien la pantalla) -->
+  <div id="popupEmail"
+       onclick="this.style.display='none'"
+       style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85);
+              z-index:1000; align-items:center; justify-content:center; padding:16px;">
+    <div onclick="event.stopPropagation()"
+         style="background:#fff; border:3px solid #2196F3; border-radius:16px;
+                padding:22px 18px; width:100%; max-width:330px; text-align:center;
+                color:#1565c0; box-shadow:0 0 30px rgba(33,150,243,0.7);">
+      <p style="font-size:16px; font-weight:bold; margin:0 0 12px;">
+        ✅ Uso de este email:
+      </p>
+      <p style="font-size:14px; margin:6px 0;">
+        - Comunicaciones externas (consorcio lindero, proveedores, técnicos).
+      </p>
+      <p style="font-size:14px; margin:6px 0;">
+        - Recepción de reclamos o consultas formales.
+      </p>
+      <p style="font-size:14px; margin:6px 0;">
+        - Circulares digitales a Consorcios Vecinos (de nuestra Redacción).
+      </p>
+      <p style="font-size:12px; margin:16px 0 0; color:#0d47a1;">
+        REDIRIGIENDO A NUESTRO EMAIL... AGUARDAR
+      </p>
     </div>
   </div>
 
 </body>
-                          </html>
+</html>
